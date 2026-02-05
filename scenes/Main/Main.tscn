@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtdp8or5c8kdp"]
+
+[ext_resource type="Texture2D" uid="uid://bp2sl5rcb83ds" path="res://assets/sprites/background.png" id="1_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://jchpnq5alikd" path="res://scenes/Asteroide/big_asteroide.tscn" id="2_fos0i"]
+[ext_resource type="PackedScene" uid="uid://bfe3y5rab8v2q" path="res://scenes/Asteroide/medium_asteroid.tscn" id="3_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://bhttp5nwhv3jg" path="res://scenes/Asteroide/small_asteroid.tscn" id="4_lgr22"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(1400, 593)
+scale = Vector2(1.7556846, 1.4191593)
+texture = ExtResource("1_cm0pq")
+
+[node name="Big asteroide" parent="." instance=ExtResource("2_fos0i")]
+position = Vector2(17.000011, 269)
+scale = Vector2(3.5, 3.5)
+
+[node name="MediumAsteroid" parent="." instance=ExtResource("3_3dxm6")]
+position = Vector2(27, 853)
+scale = Vector2(3, 3)
+
+[node name="SmallAsteroid" parent="." instance=ExtResource("4_lgr22")]
+position = Vector2(25, 1248)
+scale = Vector2(3, 3)
