@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ndwlm"]
 radius = 34.058773
 
-[node name="SmallAsteroid" type="Area2D"]
+[node name="SmallAsteroid" type="Area2D" groups=["asteroides", "lacer"]]
 script = ExtResource("1_s02lu")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -15,3 +15,6 @@ texture = ExtResource("1_5yf7l")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, -1)
 shape = SubResource("CircleShape2D_ndwlm")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
