@@ -1,25 +1,122 @@
-[gd_scene load_steps=5 format=3 uid="uid://dtdp8or5c8kdp"]
+[gd_scene load_steps=13 format=3 uid="uid://dtdp8or5c8kdp"]
 
 [ext_resource type="Texture2D" uid="uid://bp2sl5rcb83ds" path="res://assets/sprites/background.png" id="1_cm0pq"]
 [ext_resource type="PackedScene" uid="uid://jchpnq5alikd" path="res://scenes/Asteroide/big_asteroide.tscn" id="2_fos0i"]
-[ext_resource type="PackedScene" uid="uid://bfe3y5rab8v2q" path="res://scenes/Asteroide/medium_asteroid.tscn" id="3_3dxm6"]
-[ext_resource type="PackedScene" uid="uid://bhttp5nwhv3jg" path="res://scenes/Asteroide/small_asteroid.tscn" id="4_lgr22"]
+[ext_resource type="Script" uid="uid://c1nn84kyhx6d5" path="res://scenes/Main/asteroide_spawner.gd" id="4_brr1f"]
+[ext_resource type="Script" uid="uid://biuccdba00dps" path="res://scenes/Main/creador_laser.gd" id="4_exyxu"]
+[ext_resource type="PackedScene" uid="uid://bfe3y5rab8v2q" path="res://scenes/Asteroide/medium_asteroid.tscn" id="5_d463r"]
+[ext_resource type="PackedScene" uid="uid://b6dtgwihpcc48" path="res://scenes/player/nodoplayer.tscn" id="5_pkilc"]
+[ext_resource type="PackedScene" uid="uid://2gtw235pwhn5" path="res://scenes/Laser/Laser_asteroid.tscn" id="5_r0gd4"]
+[ext_resource type="PackedScene" uid="uid://bhttp5nwhv3jg" path="res://scenes/Asteroide/small_asteroid.tscn" id="6_q8kdv"]
+[ext_resource type="Script" uid="uid://dc8tg3mt155o4" path="res://scenes/Main/button.gd" id="9_r0gd4"]
+[ext_resource type="Script" uid="uid://g3ufwyss4aea" path="res://scenes/Main/game_manager.gd" id="10_yxg74"]
+[ext_resource type="Script" uid="uid://4ilnla2h3jyj" path="res://scenes/Main/label.gd" id="11_gqpea"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkilc"]
+size = Vector2(108.53128, 9.2)
 
 [node name="Main" type="Node2D"]
 
 [node name="Background" type="Sprite2D" parent="."]
-position = Vector2(1400, 593)
+position = Vector2(879.0001, 365.00024)
 scale = Vector2(1.7556846, 1.4191593)
 texture = ExtResource("1_cm0pq")
 
 [node name="Big asteroide" parent="." instance=ExtResource("2_fos0i")]
-position = Vector2(17.000011, 269)
-scale = Vector2(3.5, 3.5)
+position = Vector2(1407, 141)
 
-[node name="MediumAsteroid" parent="." instance=ExtResource("3_3dxm6")]
-position = Vector2(27, 853)
-scale = Vector2(3, 3)
+[node name="nodoplayer" parent="." instance=ExtResource("5_pkilc")]
+position = Vector2(156, 287)
+scale = Vector2(0.5, 0.5)
+laser_scene = ExtResource("5_r0gd4")
 
-[node name="SmallAsteroid" parent="." instance=ExtResource("4_lgr22")]
-position = Vector2(25, 1248)
-scale = Vector2(3, 3)
+[node name="creador laser" type="Marker2D" parent="nodoplayer"]
+position = Vector2(93, 0)
+script = ExtResource("4_exyxu")
+laser_asteroid = ExtResource("5_r0gd4")
+
+[node name="Node" type="Node" parent="."]
+
+[node name="RightWall" type="StaticBody2D" parent="Node"]
+position = Vector2(186, -107)
+scale = Vector2(10, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/RightWall"]
+position = Vector2(39.9, 81.4)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_pkilc")
+
+[node name="LeftWall" type="StaticBody2D" parent="Node"]
+position = Vector2(186, -107)
+scale = Vector2(10, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/LeftWall"]
+position = Vector2(-19.400002, 49.1)
+rotation = 1.5707964
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_pkilc")
+
+[node name="BottomWall" type="StaticBody2D" parent="Node"]
+position = Vector2(186, -107)
+scale = Vector2(10, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/BottomWall"]
+position = Vector2(99.299995, 41.76562)
+rotation = 1.5707964
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_pkilc")
+
+[node name="TopWall" type="StaticBody2D" parent="Node"]
+position = Vector2(186, -107)
+scale = Vector2(10, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/TopWall"]
+position = Vector2(39.468746, 4.7999997)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_pkilc")
+
+[node name="AsteroideSpawner" type="Marker2D" parent="."]
+position = Vector2(1294, 493)
+script = ExtResource("4_brr1f")
+asteroides = Array[PackedScene]([ExtResource("2_fos0i"), ExtResource("5_d463r"), ExtResource("6_q8kdv")])
+
+[node name="Timer" type="Timer" parent="AsteroideSpawner"]
+wait_time = 1.416
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "Volver a intentar"
+script = ExtResource("9_r0gd4")
+
+[node name="Game_Manager" type="Node" parent="."]
+script = ExtResource("10_yxg74")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer2"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Puntaje:"
+script = ExtResource("11_gqpea")
+
+[connection signal="timeout" from="AsteroideSpawner/Timer" to="AsteroideSpawner" method="_on_timer_timeout"]
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]
